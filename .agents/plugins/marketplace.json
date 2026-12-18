@@ -1,10 +1,10 @@
 {
-  "name": "progress-checklist-local",
-  "interface": { "displayName": "Progress Checklist" },
+  "name": "progress",
+  "interface": { "displayName": "Progress" },
   "plugins": [
     {
-      "name": "progress-checklist",
-      "source": { "source": "local", "path": "./plugins/progress-checklist" },
+      "name": "progress",
+      "source": { "source": "local", "path": "./plugins/progress" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     }

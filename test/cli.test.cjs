@@ -17,7 +17,7 @@ test('installer passes paths as single arguments and stops on failure',()=>{
  const normalRunner=`process.argv=['node',${JSON.stringify(cli)},'install'];`+runner;
  function invoke(status) {return spawnSync(process.execPath,['-e',normalRunner],{encoding:'utf8',env:{...process.env,CODEX_BIN:process.execPath,MOCK_OPTIONS:env.NODE_OPTIONS,CALL_LOG:log,MOCK_STATUS:String(status)}});}
  let result=invoke(0);assert.equal(result.status,0,result.stderr);
- let calls=fs.readFileSync(log,'utf8').trim().split('\n').map(JSON.parse).map(args=>[path.basename(args[0]),...args.slice(1)]);assert.deepEqual(calls,[['plugin','marketplace','add',root],['plugin','add','progress-checklist@progress-checklist-local']]);
+ let calls=fs.readFileSync(log,'utf8').trim().split('\n').map(JSON.parse).map(args=>[path.basename(args[0]),...args.slice(1)]);assert.deepEqual(calls,[['plugin','marketplace','add',root],['plugin','add','progress@progress']]);
  fs.writeFileSync(log,'');result=invoke(7);assert.equal(result.status,7);assert.equal(fs.readFileSync(log,'utf8').trim().split('\n').length,1);
  } finally {fs.rmSync(temp,{recursive:true,force:true});}
 });

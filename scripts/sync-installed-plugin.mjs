@@ -5,9 +5,9 @@ import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const packageRoot = join(projectRoot, "plugins", "progress-checklist");
+const packageRoot = join(projectRoot, "plugins", "progress");
 const manifest = JSON.parse(await readFile(join(packageRoot, "plugin.json"), "utf8"));
-const marketplaceName = "progress-checklist-local";
+const marketplaceName = "progress";
 const cli = process.env.CODEX_CLI_PATH || "codex";
 
 const install = spawnSync(cli, ["plugin", "add", `${manifest.name}@${marketplaceName}`, "--json"], {
@@ -87,4 +87,4 @@ async function assertDirectoriesMatch(source, destination) {
 
 await mirrorDirectory(packageRoot, installedPath);
 await assertDirectoriesMatch(packageRoot, installedPath);
-console.log(`Progress Checklist ${manifest.version} installed and verified against ${packageRoot}`);
+console.log(`Progress ${manifest.version} installed and verified against ${packageRoot}`);
