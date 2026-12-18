@@ -2,7 +2,7 @@
 
 Use this brief at the start of each session in this repository. Keep it current when the project structure, behavior, or development commands change.
 
-Progress is a server-free ChatGPT and Codex plugin. Its `progress` skill turns a task into a visible Markdown checklist with a 10-cell bar for estimated overall completion, an exact checklist count, and an ETA. It works through one verifiable step at a time, posts an updated checklist in a normal assistant message after each completed or blocked step, and includes the latest checklist in the final answer. It uses observed results or user reports to mark steps complete.
+Progress is a server-free ChatGPT and Codex plugin. Its `progress` skill turns a task into a visible Markdown checklist with a 10-cell bar weighted by estimated task durations, an exact checklist count, and an overall ETA. It displays items in the planned execution order with an ETA beside each item, posts an updated checklist in a normal assistant message after each completed or blocked step, and includes the latest checklist in the final answer. It uses observed results or user reports to mark steps complete.
 
 ## Where to work
 

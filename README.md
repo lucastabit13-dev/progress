@@ -24,13 +24,13 @@ To remove the plugin, run `codex plugin remove progress@progress`, then `codex p
 
 **Prepare a presentation**
 
-`███░░░░░░` 1/3 complete
+`█░░░░░░░░░` 10% · 1/3 steps complete · ETA ~90 min
 
-- [x] Draft the outline
-- [ ] Build the slides
-- [ ] Rehearse
+- [x] Draft the outline (ETA ~10 min)
+- [ ] Build the slides (ETA ~60 min)
+- [ ] Rehearse (ETA ~30 min)
 
-The bar estimates overall work completed. The step count shows checked items, and the ETA estimates time remaining. The checklist appears in normal assistant messages. Tool logs and command output do not count as a progress update. The plugin uses a packaged skill, so it needs no HTTPS server, API key, or account connection.
+The bar weights each step by its estimated duration. The checklist follows the planned execution order and shows an ETA on each item. The overall ETA estimates time remaining for the task. The checklist appears in normal assistant messages. Tool logs and command output do not count as a progress update. The plugin uses a packaged skill, so it needs no HTTPS server, API key, or account connection.
 
 ## Install from GitHub
 
