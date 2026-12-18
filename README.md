@@ -30,7 +30,7 @@ To remove the plugin, run `codex plugin remove progress@progress`, then `codex p
 - [ ] Build the slides
 - [ ] Rehearse
 
-The checklist appears in normal assistant messages. Tool logs and command output do not count as a progress update. The plugin uses a packaged skill, so it needs no HTTPS server, API key, or account connection.
+The bar estimates overall work completed. The step count shows checked items, and the ETA estimates time remaining. The checklist appears in normal assistant messages. Tool logs and command output do not count as a progress update. The plugin uses a packaged skill, so it needs no HTTPS server, API key, or account connection.
 
 ## Install from GitHub
 
