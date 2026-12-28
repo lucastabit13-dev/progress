@@ -1,49 +1,52 @@
 # Progress
 
-Progress is a server-free plugin for ChatGPT and Codex. It turns a task into a short checklist, then posts an updated checklist in the chat as steps are completed.
+Progress is a server-free skill for T3 Code, ChatGPT, and Codex. It turns a task into a short checklist, then posts an updated checklist in the chat as steps are completed.
 
-## Install through npm
+## Use Progress in T3 Code
 
-The package is named `@lucastabit13/progress`. Install it with npm directly from GitHub.
-
-Requires Node.js 20 or newer and a Codex CLI with plugin support on PATH.
-
-```sh
-npm install -g github:lucastabit13-dev/progress
-progress install
-```
-
-The explicit install command registers the marketplace inside the npm package, then installs the plugin. Restart the desktop app and open a fresh chat to use it. On Windows the installer uses codex.exe; set CODEX_BIN to the full Codex executable path if it is not on PATH.
-
-To update, run the same two commands again. Keep the npm package installed while using its local marketplace. Run `progress path` to print the marketplace root for manual registration. npm installation alone does not activate the plugin.
-
-To remove the plugin, run `codex plugin remove progress@progress`, then `codex plugin marketplace remove progress` and `npm uninstall -g @lucastabit13/progress`.
-
-
-## Example
-
-**Prepare a presentation**
-
-`█░░░░░░░░░` 10% · 1/3 steps complete · ETA ~90 min
-
-- [x] Draft the outline (ETA ~10 min)
-- [ ] Build the slides (ETA ~60 min)
-- [ ] Rehearse (ETA ~30 min)
-
-The bar weights each step by its estimated duration. The checklist follows the planned execution order and shows an ETA on each item. The overall ETA estimates time remaining for the task. The checklist appears in normal assistant messages. Tool logs and command output do not count as a progress update. The plugin uses a packaged skill, so it needs no HTTPS server, API key, or account connection.
-
-## Install from GitHub
-
-Requirements: the ChatGPT desktop app or Codex with plugin support, and the `codex` CLI available in your terminal.
-
-Register the GitHub marketplace:
+T3 Code shows skills provided by the selected agent. To use Progress there, set up Codex in T3 Code and install this repository's Codex plugin through the Codex CLI:
 
 ```sh
 codex plugin marketplace add lucastabit13-dev/progress
 codex plugin add progress@progress
 ```
 
-Restart the ChatGPT desktop app. Open the Plugins Directory, find **Progress**, and make sure it is enabled. In a new chat, select it from the composer or type `@Progress` where plugin mentions are available. You can also ask for a progress checklist directly; an installed skill may be selected automatically when relevant.
+In T3 Code, select the Codex agent. Run **Restart agent session** from the command palette so it discovers the newly installed plugin skill. In the message box, type `$`, choose **progress**, add your task, and send. For example:
+
+```text
+$progress Make a checklist for preparing my presentation and keep it updated as we work.
+```
+
+The skill can also be invoked from T3 Code's `/` menu as `/skill:progress`. After upgrading the plugin, restart the agent session again to load the updated skill.
+
+## Other supported installs
+
+### ChatGPT or Codex plugin
+
+With the `codex` CLI available in your terminal, register the GitHub marketplace and install Progress:
+
+```sh
+codex plugin marketplace add lucastabit13-dev/progress
+codex plugin add progress@progress
+```
+
+Restart the ChatGPT desktop app and open a fresh chat. In ChatGPT, open the Plugins Directory, find **Progress**, and make sure it is enabled. In a new chat, select it from the composer or type `@Progress` where plugin mentions are available. In Codex, invoke the installed skill through its skill interface.
+
+### Install through npm
+
+The package is named `@lucastabit13/progress`. Install it with npm directly from GitHub. This route requires Node.js 20 or newer and a Codex CLI with plugin support on PATH.
+
+```sh
+npm install -g github:lucastabit13-dev/progress
+progress install
+```
+
+The explicit install command registers the marketplace inside the npm package, then installs the plugin. Restart the desktop app and open a fresh chat to use it. On Windows the installer uses `codex.exe`; set `CODEX_BIN` to the full Codex executable path if it is not on PATH.
+
+To update, run the same two commands again. Keep the npm package installed while using its local marketplace. Run `progress path` to print the marketplace root for manual registration. npm installation alone does not activate the plugin.
+
+To remove the plugin, run `codex plugin remove progress@progress`, then `codex plugin marketplace remove progress` and `npm uninstall -g @lucastabit13/progress`.
+
 
 The marketplace identifier is `progress`.
 
@@ -73,11 +76,21 @@ Start a new chat to load the refreshed skill. To uninstall it:
 codex plugin remove progress@progress
 ```
 
-## Use it
+## Example
 
-Select Progress and say:
+**Prepare a presentation**
 
-> Make a checklist for preparing my presentation and keep it updated as we work.
+`█░░░░░░░░░` 10% · 1/3 steps complete · ETA ~90 min
+
+- [x] Draft the outline (ETA ~10 min)
+- [ ] Build the slides (ETA ~60 min)
+- [ ] Rehearse (ETA ~30 min)
+
+The bar weights each step by its estimated duration. The checklist follows the planned execution order and shows an ETA on each item. The overall ETA estimates time remaining for the task. The checklist appears in normal assistant messages. Tool logs and command output do not count as a progress update. The plugin uses a packaged skill, so it needs no HTTPS server, API key, or account connection.
+
+For a task you do outside the chat, report completed steps, such as ?The outline is done.? For work ChatGPT or Codex performs, it updates steps only after the work is actually done. You can ask it to add, remove, or reorder steps.
+
+## Use it in OpenCode
 
 For a task you do outside the chat, report completed steps, such as “The outline is done.” For work ChatGPT or Codex performs, it updates steps only after the work is actually done. You can ask it to add, remove, or reorder steps.
 

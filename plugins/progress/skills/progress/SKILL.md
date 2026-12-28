@@ -24,3 +24,7 @@ Example after the user completes setup first:
 - [ ] Review (ETA ~30 min)
 
 Use observed results for the assistant's work and user reports for external work. Check an item only when it is complete. Post the updated checklist after an item completes or becomes blocked, before continuing, and show an updated checklist in response to external status reports. Tool output and hidden reasoning do not count as progress updates. Include the latest checklist in the final answer. If the scope changes, revise the checklist and explain the change briefly. Keep separate tasks in separate checklists.
+
+## T3 Code
+
+Show the checklist and time-weighted bar in normal assistant messages. Keep the latest checklist in the final answer so it remains readable in T3 Connect and mobile. Use the same timing and completion rules. A provider plan or task widget may supplement the visible checklist when available.
