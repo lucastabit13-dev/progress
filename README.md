@@ -1,10 +1,10 @@
 # Progress
 
-Progress is a server-free skill for T3 Code, ChatGPT, and Codex. It turns a task into a short checklist, then posts an updated checklist in the chat as steps are completed.
+Progress is a server-free Agent Skills skill with a Codex plugin wrapper. The portable skill source is `plugins/progress/skills/progress/SKILL.md`; host-specific setup only determines where that folder is discovered.
 
 ## Use Progress in T3 Code
 
-T3 Code shows skills provided by the selected agent. To use Progress there, set up Codex in T3 Code and install this repository's Codex plugin through the Codex CLI:
+T3 Code shows skills provided by the selected agent. To use Progress with the Codex agent, set up Codex in T3 Code and install this repository's Codex plugin through the Codex CLI:
 
 ```sh
 codex plugin marketplace add lucastabit13-dev/progress
@@ -17,9 +17,27 @@ In T3 Code, select the Codex agent. Run **Restart agent session** from the comma
 $progress Make a checklist for preparing my presentation and keep it updated as we work.
 ```
 
-The skill can also be invoked from T3 Code's `/` menu as `/skill:progress`. After upgrading the plugin, restart the agent session again to load the updated skill.
+The skill can also be invoked from T3 Code's `/` menu as `/skill:progress`. After upgrading the plugin, restart the agent session again to load the updated skill. T3 Code uses the skill locations of the selected agent; for its Claude agent, use the Claude Code project setup below. See [T3 Code's skills guide](https://t3.codes/docs/tools).
 
 ## Other supported installs
+
+### Claude Code and other Agent Skills hosts
+
+The folder containing `SKILL.md` is the Agent Skills unit. Hosts discover it from their own skill locations, so a source file in this repository is not automatically visible to every agent. Claude Code supports project skills under `.claude/skills/<name>/SKILL.md`. Run this from the project where you want the skill to be available:
+
+```sh
+npx skills add https://github.com/lucastabit13-dev/progress --skill progress -a claude-code
+```
+
+To install manually, copy the repository's `plugins/progress/skills/progress` folder into the destination project's `.claude/skills/` directory. Then start a fresh Claude Code session. To use a host that supports the Agent Skills format, copy the same folder into that host's documented project skill location. The open [Agent Skills specification](https://agentskills.io/specification) defines the shared `SKILL.md` format; discovery and invocation still vary by host.
+
+### Orca
+
+Orca's Skills page scans skill folders used by supported agents, including Claude Code and Codex. Copy Progress into the corresponding folder for the agent you use, then select that agent in the workspace. For installation and discovery details, see [Orca's skills documentation](https://orca.dev/docs/cli/skills).
+
+### OpenCode
+
+Open this repository in OpenCode and type `@progress` to select the skill. The checked-in `opencode.json` points to the existing plugin skill folder. OpenCode also documents project compatibility locations such as `.claude/skills` and `.agents/skills`; see [OpenCode's skill discovery guide](https://opencode.ai/docs/skills/).
 
 ### ChatGPT or Codex plugin
 
@@ -86,15 +104,9 @@ codex plugin remove progress@progress
 - [ ] Build the slides (ETA ~60 min)
 - [ ] Rehearse (ETA ~30 min)
 
-The bar weights each step by its estimated duration. The checklist follows the planned execution order and shows an ETA on each item. The overall ETA estimates time remaining for the task. The checklist appears in normal assistant messages. Tool logs and command output do not count as a progress update. The plugin uses a packaged skill, so it needs no HTTPS server, API key, or account connection.
+The bar weights each step by its estimated duration. The checklist follows the planned execution order and shows an ETA on each item. The overall ETA estimates time remaining for the task. The checklist appears in a user-visible assistant response. Tool logs and command output do not count as a progress update. The skill uses no HTTPS server, API key, or account connection.
 
-For a task you do outside the chat, report completed steps, such as ?The outline is done.? For work ChatGPT or Codex performs, it updates steps only after the work is actually done. You can ask it to add, remove, or reorder steps.
-
-## Use it in OpenCode
-
-For a task you do outside the chat, report completed steps, such as “The outline is done.” For work ChatGPT or Codex performs, it updates steps only after the work is actually done. You can ask it to add, remove, or reorder steps.
-
-In OpenCode, open this repository and type `@progress` to select the same skill, then describe the task you want to track.
+For a task you do outside the chat, report completed steps, such as "The outline is done." For work your agent performs, it checks off steps as it verifies completion. You can ask it to add, remove, or reorder steps.
 
 ## What this version does not do
 
